@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krish Tripathi — Full-Stack Developer &amp; ECE Engineer | Portfolio 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--bg-paper)',
+            ink: 'var(--text-ink)',
+            crimson: 'var(--accent-crimson)',
+            pitch: 'var(--bg-pitch)',
+            card: 'var(--bg-card)',
+          },
+          fontFamily: {
+            display: ['"Archivo Black"', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Theme CSS Variables — Defaulting to Obsidian Void-Black Dark Mode */
+    :root {
+      --bg-paper: #05030A;
+      --grid-line: rgba(168, 85, 247, 0.045);
+      --dot-line: rgba(59, 130, 246, 0.03);
+      --text-ink: #F4F4F0;
+      --accent-crimson: #FF2A3C;
+      --bg-pitch: #090612;
+      --bg-card: rgba(12, 10, 22, 0.78);
+      --torn-fill: #FF2A3C;
+      --band-bg: #080610;
+    }
+
+    html.light-theme {
+      --bg-paper: #ECEBE8;
+      --grid-line: rgba(20, 20, 20, 0.05);
+      --dot-line: rgba(20, 20, 20, 0.03);
+      --text-ink: #141414;
+      --accent-crimson: #E61E2A;
+      --bg-pitch: #0D0D0D;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --torn-fill: #0D0D0D;
+      --band-bg: #0D0D0D;
+    }
+
+    /* Continuous Dynamic Full-Spectrum RGB Hue-Rotate Color-Cycle Animation */
+    @keyframes rgbHueCycle {
+      0% {
+        filter: hue-rotate(0deg) saturate(1.18);
+      }
+      50% {
+        filter: hue-rotate(180deg) saturate(1.3);
+      }
+      100% {
+        filter: hue-rotate(360deg) saturate(1.18);
+      }
+    }
+
+    @keyframes liquidDriftOne {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(-24px, 18px, 0) rotate(4deg) scale(1.04);
+      }
+    }
+
+    @keyframes liquidDriftTwo {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(22px, -20px, 0) rotate(-4deg) scale(1.05);
+      }
+    }
+
+    /* Deep Void-Black Canvas with Full-Spectrum RGB Iridescent Liquid Silk Backdrop */
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dynamic Full-Spectrum RGB Iridescent Liquid Silk & Radial Glow Backdrop */
+    .rgb-silk-backdrop {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.38) 0%, rgba(236, 72, 153, 0.22) 28%, transparent 58%),
+        radial-gradient(circle at 14% 62%, rgba(147, 51, 234, 0.34) 0%, rgba(59, 130, 246, 0.18) 34%, transparent 60%),
+        radial-gradient(circle at 75% 88%, rgba(217, 70, 239, 0.24) 0%, transparent 50%),
+        #05030A;
+      animation: rgbHueCycle 14s linear infinite;
+    }
+
+    html.light-theme .rgb-silk-backdrop {
+      opacity: 0.28;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 14% 62%, rgba(236, 72, 153, 0.24) 0%, transparent 55%),
+        #ECEBE8;
+    }
+
+    .silk-ribbon-top-right {
+      position: absolute;
+      top: -6%;
+      right: -8%;
+      width: min(640px, 82vw);
+      height: auto;
+      opacity: 0.92;
+      animation: liquidDriftOne 11s ease-in-out infinite;
+    }
+
+    .silk-ribbon-mid-left {
+      position: absolute;
+      top: 42%;
+      left: -10%;
+      width: min(580px, 78vw);
+      height: auto;
+      opacity: 0.88;
+      animation: liquidDriftTwo 13s ease-in-out infinite;
+    }
+
+    .silk-ribbon-bottom-right {
+      position: absolute;
+      bottom: -8%;
+      right: -6%;
+      width: min(520px, 72vw);
+      height: auto;
+      opacity: 0.85;
+      animation: liquidDriftOne 15s ease-in-out infinite reverse;
+    }
+
+    /* Ultra-subtle micro-grid shimmer over the void canvas */
+    .paper-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.55) 0%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.55) 0%, transparent 85%);
+    }
+
+    html.light-theme .paper-overlay {
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.04) 1px, transparent 1px);
+    }
+
+    /* Ultra-wide brutalist display compression/expansion */
+    .font-poster {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    /* Torn Paper Edges — High-Contrast Scarlet/Obsidian in Dark Mode */
+    .torn-top {
+      width: 100%;
+      height: 26px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 100%, 0% 58%, 2.5% 42%, 5% 65%, 7.8% 35%, 10.5% 55%, 13% 28%,
+        16% 62%, 18.5% 40%, 21.5% 70%, 24.5% 32%, 27.5% 52%, 30.2% 24%,
+        33% 60%, 36% 38%, 39% 66%, 42% 29%, 45% 48%, 48% 18%, 51.5% 54%,
+        54.5% 30%, 57.5% 62%, 60.5% 34%, 63.5% 58%, 66.5% 22%, 69.5% 50%,
+        72.5% 35%, 75.5% 68%, 78.5% 28%, 81.5% 55%, 84.5% 32%, 87.5% 60%,
+        90.5% 26%, 93.5% 52%, 96.5% 38%, 100% 62%, 100% 100%
+      );
+      margin-bottom: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .torn-bottom {
+      width: 100%;
+      height: 28px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 44%, 97% 68%, 94% 36%, 91% 74%, 88% 42%,
+        85% 66%, 82% 30%, 79% 72%, 76% 45%, 73% 68%, 70% 28%, 67% 62%,
+        64% 38%, 61% 75%, 58% 40%, 55% 64%, 52% 26%, 49% 68%, 46% 36%,
+        43% 70%, 40% 42%, 37% 65%, 34% 25%, 31% 60%, 28% 38%, 25% 74%,
+        22% 44%, 19% 68%, 16% 32%, 13% 66%, 10% 40%, 7% 70%, 3.5% 46%, 0% 64%
+      );
+      margin-top: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .marquee-band-bg {
+      background-color: rgba(8, 6, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--accent-crimson);
+      border-bottom: 3px solid var(--accent-crimson);
+    }
+
+    /* Footer Iridescent RGB Fluid Layer */
+    .footer-rgb-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.35) 0%, rgba(236, 72, 153, 0.2) 35%, transparent 65%),
+        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.28) 0%, transparent 55%),
+        #05030A;
+      border-top: 3px solid var(--accent-crimson);
+    }
+
+    .footer-rgb-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      animation: rgbHueCycle 14s linear infinite;
+    }
+
+    html.light-theme {
+      --bg-paper: #ECEBE8;
+      --grid-line: rgba(20, 20, 20, 0.05);
+      --dot-line: rgba(20, 20, 20, 0.03);
+      --text-ink: #141414;
+      --accent-crimson: #E61E2A;
+      --bg-pitch: #0D0D0D;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --torn-fill: #0D0D0D;
+      --band-bg: #0D0D0D;
+    }
+
+    /* Continuous Dynamic GB (Green + Blue Only, R = 0) Color-Cycle Animation */
+    @keyframes gbColorCycle {
+      0%, 100% {
+        opacity: 0.92;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes gbShiftAlt {
+      0%, 100% {
+        opacity: 0.25;
+      }
+      50% {
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes liquidDriftOne {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(-24px, 18px, 0) rotate(4deg) scale(1.04);
+      }
+    }
+
+    @keyframes liquidDriftTwo {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(22px, -20px, 0) rotate(-4deg) scale(1.05);
+      }
+    }
+
+    /* Deep Void-Black Canvas with Pure Green-Blue (R=0) Backdrop */
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dynamic GB (R=0) Iridescent Liquid Silk & Radial Glow Backdrop */
+    .gb-silk-backdrop {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(0, 140, 255, 0.36) 0%, rgba(0, 230, 195, 0.18) 30%, transparent 58%),
+        radial-gradient(circle at 14% 62%, rgba(0, 220, 145, 0.32) 0%, rgba(0, 110, 240, 0.16) 34%, transparent 60%),
+        radial-gradient(circle at 75% 88%, rgba(0, 245, 212, 0.25) 0%, transparent 50%),
+        rgb(2, 9, 12);
+      animation: gbColorCycle 10s ease-in-out infinite;
+    }
+
+    .gb-silk-backdrop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(0, 255, 163, 0.32) 0%, rgba(0, 180, 255, 0.16) 34%, transparent 60%),
+        radial-gradient(circle at 18% 58%, rgba(0, 128, 255, 0.34) 0%, rgba(0, 235, 180, 0.15) 36%, transparent 62%);
+      animation: gbShiftAlt 8s ease-in-out infinite;
+    }
+
+    html.light-theme .gb-silk-backdrop {
+      opacity: 0.28;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(0, 150, 255, 0.26) 0%, transparent 55%),
+        radial-gradient(circle at 14% 62%, rgba(0, 210, 150, 0.24) 0%, transparent 55%),
+        #ECEBE8;
+    }
+
+    .silk-ribbon-top-right {
+      position: absolute;
+      top: -6%;
+      right: -8%;
+      width: min(640px, 82vw);
+      height: auto;
+      opacity: 0.92;
+      animation: liquidDriftOne 11s ease-in-out infinite;
+    }
+
+    .silk-ribbon-mid-left {
+      position: absolute;
+      top: 42%;
+      left: -10%;
+      width: min(580px, 78vw);
+      height: auto;
+      opacity: 0.88;
+      animation: liquidDriftTwo 13s ease-in-out infinite;
+    }
+
+    .silk-ribbon-bottom-right {
+      position: absolute;
+      bottom: -8%;
+      right: -6%;
+      width: min(520px, 72vw);
+      height: auto;
+      opacity: 0.85;
+      animation: liquidDriftOne 15s ease-in-out infinite reverse;
+    }
+
+    /* Ultra-subtle micro-grid shimmer over the void canvas */
+    .paper-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(0, 255, 225, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 200, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.55) 0%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.55) 0%, transparent 85%);
+    }
+
+    html.light-theme .paper-overlay {
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.04) 1px, transparent 1px);
+    }
+
+    /* Ultra-wide brutalist display compression/expansion */
+    .font-poster {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    /* Torn Paper Edges — High-Contrast Scarlet/Obsidian in Dark Mode */
+    .torn-top {
+      width: 100%;
+      height: 26px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 100%, 0% 58%, 2.5% 42%, 5% 65%, 7.8% 35%, 10.5% 55%, 13% 28%,
+        16% 62%, 18.5% 40%, 21.5% 70%, 24.5% 32%, 27.5% 52%, 30.2% 24%,
+        33% 60%, 36% 38%, 39% 66%, 42% 29%, 45% 48%, 48% 18%, 51.5% 54%,
+        54.5% 30%, 57.5% 62%, 60.5% 34%, 63.5% 58%, 66.5% 22%, 69.5% 50%,
+        72.5% 35%, 75.5% 68%, 78.5% 28%, 81.5% 55%, 84.5% 32%, 87.5% 60%,
+        90.5% 26%, 93.5% 52%, 96.5% 38%, 100% 62%, 100% 100%
+      );
+      margin-bottom: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .torn-bottom {
+      width: 100%;
+      height: 28px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 44%, 97% 68%, 94% 36%, 91% 74%, 88% 42%,
+        85% 66%, 82% 30%, 79% 72%, 76% 45%, 73% 68%, 70% 28%, 67% 62%,
+        64% 38%, 61% 75%, 58% 40%, 55% 64%, 52% 26%, 49% 68%, 46% 36%,
+        43% 70%, 40% 42%, 37% 65%, 34% 25%, 31% 60%, 28% 38%, 25% 74%,
+        22% 44%, 19% 68%, 16% 32%, 13% 66%, 10% 40%, 7% 70%, 3.5% 46%, 0% 64%
+      );
+      margin-top: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .marquee-band-bg {
+      background-color: rgba(3, 12, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--accent-crimson);
+      border-bottom: 3px solid var(--accent-crimson);
+    }
+
+    /* Footer Iridescent GB (Green + Blue Only, R=0) Fluid Layer */
+    .footer-gb-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 30%, rgba(0, 145, 255, 0.34) 0%, rgba(0, 225, 180, 0.18) 35%, transparent 65%),
+        radial-gradient(circle at 15% 80%, rgba(0, 235, 140, 0.28) 0%, transparent 55%),
+        rgb(2, 9, 12);
+      border-top: 3px solid var(--accent-crimson);
+    }
+
+    .footer-gb-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      animation: gbColorCycle 9s ease-in-out infinite;
+    }
+
+    html.light-theme {
+      --bg-paper: #ECEBE8;
+      --grid-line: rgba(20, 20, 20, 0.065);
+      --dot-line: rgba(20, 20, 20, 0.03);
+      --text-ink: #141414;
+      --accent-crimson: #E61E2A;
+      --bg-pitch: #0D0D0D;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --torn-fill: #0D0D0D;
+      --band-bg: #0D0D0D;
+    }
+
+    /* Clean Canvas Base (No Checkered Grid) */
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Subtle Cyan-Emerald Ambient Lighting Overlay */
+    .paper-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 225, 190, 0.05), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 150, 255, 0.04), transparent 50%);
+    }
+
+    html.light-theme .paper-overlay {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0, 0, 0, 0.045), transparent 50%);
+      mix-blend-mode: multiply;
+    }
+
+    /* Ultra-wide brutalist display compression/expansion */
+    .font-poster {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    /* Torn Paper Edges — High-Contrast Scarlet/Obsidian in Dark Mode */
+    .torn-top {
+      width: 100%;
+      height: 26px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 100%, 0% 58%, 2.5% 42%, 5% 65%, 7.8% 35%, 10.5% 55%, 13% 28%,
+        16% 62%, 18.5% 40%, 21.5% 70%, 24.5% 32%, 27.5% 52%, 30.2% 24%,
+        33% 60%, 36% 38%, 39% 66%, 42% 29%, 45% 48%, 48% 18%, 51.5% 54%,
+        54.5% 30%, 57.5% 62%, 60.5% 34%, 63.5% 58%, 66.5% 22%, 69.5% 50%,
+        72.5% 35%, 75.5% 68%, 78.5% 28%, 81.5% 55%, 84.5% 32%, 87.5% 60%,
+        90.5% 26%, 93.5% 52%, 96.5% 38%, 100% 62%, 100% 100%
+      );
+      margin-bottom: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .torn-bottom {
+      width: 100%;
+      height: 28px;
+      background-color: var(--torn-fill);
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 44%, 97% 68%, 94% 36%, 91% 74%, 88% 42%,
+        85% 66%, 82% 30%, 79% 72%, 76% 45%, 73% 68%, 70% 28%, 67% 62%,
+        64% 38%, 61% 75%, 58% 40%, 55% 64%, 52% 26%, 49% 68%, 46% 36%,
+        43% 70%, 40% 42%, 37% 65%, 34% 25%, 31% 60%, 28% 38%, 25% 74%,
+        22% 44%, 19% 68%, 16% 32%, 13% 66%, 10% 40%, 7% 70%, 3.5% 46%, 0% 64%
+      );
+      margin-top: -1px;
+      transition: background-color 0.3s ease;
+    }
+
+    .marquee-band-bg {
+      background-color: var(--band-bg);
+      border-top: 3px solid var(--accent-crimson);
+      border-bottom: 3px solid var(--accent-crimson);
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Graphic Design Selection Bounding Box Handles */
+    .bbox-handle {
+      width: 8px;
+      height: 8px;
+      background-color: #0C0D0F;
+      border: 1.5px solid var(--accent-crimson);
+      position: absolute;
+      z-index: 20;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    html.light-theme .bbox-handle {
+      background-color: #FFFFFF;
+    }
+
+    .bbox-container:hover .bbox-handle {
+      transform: scale(1.25);
+      background-color: var(--accent-crimson);
+    }
+
+    /* Jagged Red Sticker Outline Effect for Center Cutout */
+    .sticker-cutout-filter {
+      filter:
+        drop-shadow(0px -5px 0px #FF2A3C)
+        drop-shadow(5px -3px 0px #FF2A3C)
+        drop-shadow(6px 2px 0px #FF2A3C)
+        drop-shadow(4px 6px 0px #FF2A3C)
+        drop-shadow(-4px 6px 0px #FF2A3C)
+        drop-shadow(-6px 2px 0px #FF2A3C)
+        drop-shadow(-5px -3px 0px #FF2A3C)
+        drop-shadow(0 0 18px rgba(255, 42, 60, 0.45));
+    }
+
+    /* App Skill Tile Gloss & Tactile Depth */
+    .skill-tile {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .skill-tile:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 24px -4px rgba(255, 42, 60, 0.3);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2E313A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-crimson);
+    }
+
+    /* Smooth Scroll Offset for Sticky Navbar */
+    section[id],
+    div[id="skills-roles"],
+    footer[id] {
+      scroll-margin-top: 68px;
+    }
+
+    /* Interactive Top Navigation Link States (White -> Red on Active Section) */
+    .nav-link {
+      position: relative;
+      color: var(--text-ink);
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-crimson);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-crimson);
+    }
+
+    .nav-link.active {
+      color: #FF2A3C !important;
+      text-shadow: 0 0 14px rgba(255, 42, 60, 0.35);
+    }
+
+    html.light-theme .nav-link.active {
+      color: #D91E2A !important;
+      text-shadow: none;
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white relative">
+  <!-- Dynamic Full-Spectrum RGB Iridescent Liquid Silk Backdrop -->
+  <div class="rgb-silk-backdrop" aria-hidden="true">
+    <!-- Top-Right 3D Luminous Violet / Electric-Blue / Coral Liquid Silk Sculpture -->
+    <svg class="silk-ribbon-top-right" viewBox="0 0 700 650" fill="none">
+      <defs>
+        <radialGradient id="silkGrad1" cx="35%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#FF9CEE" />
+          <stop offset="32%" stop-color="#A855F7" />
+          <stop offset="68%" stop-color="#3B82F6" />
+          <stop offset="92%" stop-color="#F43F5E" />
+          <stop offset="100%" stop-color="#311042" stop-opacity="0.2" />
+        </radialGradient>
+        <linearGradient id="silkHighlight1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFD6E7" stop-opacity="0.85" />
+          <stop offset="45%" stop-color="#8B5CF6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+        </linearGradient>
+        <filter id="silkGlow1" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="24" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+      <g filter="url(#silkGlow1)">
+        <path d="M510 55 C590 25, 665 110, 655 205 C645 300, 560 325, 515 415 C470 505, 365 565, 295 510 C225 455, 285 355, 260 275 C235 195, 315 125, 395 95 C445 76, 470 70, 510 55 Z" fill="url(#silkGrad1)" />
+        <path d="M535 80 C600 75, 625 160, 585 240 C545 320, 445 335, 395 415 C355 478, 305 495, 295 455 C285 410, 345 330, 355 255 C365 180, 445 90, 535 80 Z" fill="url(#silkHighlight1)" />
+        <path d="M480 115 C540 120, 565 195, 515 265 C465 335, 385 355, 350 425" stroke="#F9A8D4" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" />
+        <path d="M575 130 C610 175, 590 255, 525 310 C460 365, 425 425, 385 480" stroke="#60A5FA" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <!-- Mid-Left 3D Flowing Magenta / Neon-Lilac / Warm-Peach Liquid Wave -->
+    <svg class="silk-ribbon-mid-left" viewBox="0 0 650 650" fill="none">
+      <defs>
+        <radialGradient id="silkGrad2" cx="60%" cy="45%" r="68%">
+          <stop offset="0%" stop-color="#F5D0FE" />
+          <stop offset="35%" stop-color="#C084FC" />
+          <stop offset="70%" stop-color="#7E22CE" />
+          <stop offset="95%" stop-color="#FB7185" stop-opacity="0.85" />
+        </radialGradient>
+        <linearGradient id="silkHighlight2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047" stop-opacity="0.75" />
+          <stop offset="50%" stop-color="#EC4899" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+        </linearGradient>
+        <filter id="silkGlow2" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="22" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+      <g filter="url(#silkGlow2)">
+        <path d="M165 65 C215 130, 325 145, 365 235 C405 325, 475 395, 435 495 C395 595, 255 605, 165 545 C75 485, 45 355, 75 245 C98 160, 120 110, 165 65 Z" fill="url(#silkGrad2)" />
+        <path d="M160 110 C210 175, 295 195, 325 280 C355 365, 395 435, 345 505 C295 565, 195 535, 145 465 C105 405, 115 295, 145 205 Z" fill="url(#silkHighlight2)" />
+        <path d="M185 145 C235 205, 295 235, 315 315 C335 395, 365 450, 315 510" stroke="#F0ABFC" stroke-opacity="0.7" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <!-- Bottom-Right Ambient Indigo / Cyan Liquid Silk Wave -->
+    <svg class="silk-ribbon-bottom-right" viewBox="0 0 600 500" fill="none">
+      <defs>
+        <radialGradient id="silkGrad3" cx="40%" cy="40%" r="70%">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="42%" stop-color="#8B5CF6" />
+          <stop offset="80%" stop-color="#EC4899" />
+          <stop offset="100%" stop-color="#05030A" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path d="M480 80 C560 120, 580 260, 510 360 C440 460, 270 470, 190 390 C110 310, 180 190, 280 140 C360 100, 410 45, 480 80 Z" fill="url(#silkGrad3)" opacity="0.65" />
+    </svg>
+  </div>
+
+  <!-- Subtle Micro-Grid Shimmer Overlay -->
+  <div class="paper-overlay" aria-hidden="true"></div>
+
+  <!-- Top Minimal Quick-Nav Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-paper/90 border-b border-ink/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-12 flex items-center justify-between text-xs font-bold tracking-widest uppercase">
+      <a href="#top" class="flex items-center gap-2 text-ink hover:text-crimson transition-colors shrink-0">
+        <span class="inline-block w-2.5 h-2.5 bg-crimson rounded-full shadow-[0_0_8px_#FF2A3C]"></span>
+        <span>KT.26</span>
+      </a>
+      <nav id="mainNav" aria-label="Primary Navigation" class="flex items-center gap-3 sm:gap-6 overflow-x-auto no-scrollbar py-1 px-2">
+        <a href="#about" data-nav-target="about" class="nav-link whitespace-nowrap">About</a>
+        <a href="#skills-roles" data-nav-target="skills-roles" class="nav-link whitespace-nowrap">Skills &amp; Roles</a>
+        <a href="#projects" data-nav-target="projects" class="nav-link whitespace-nowrap">Projects</a>
+        <a href="#credentials" data-nav-target="credentials" class="nav-link whitespace-nowrap">Credentials</a>
+        <a href="#contact" data-nav-target="contact" class="nav-link whitespace-nowrap">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          class="px-2.5 py-1 border border-ink/25 bg-card text-ink rounded text-[11px] tracking-wider hover:border-crimson hover:text-crimson transition-colors cursor-pointer flex items-center gap-1.5"
+          title="Toggle Dark / Light Grid Canvas"
+        >
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">LIGHT</span>
+        </button>
+        <button
+          type="button"
+          onclick="copyEmailToast()"
+          class="hidden sm:inline-block px-3 py-1 bg-crimson text-white rounded text-[11px] tracking-wider hover:bg-red-600 transition-colors cursor-pointer shadow-sm"
+        >
+          CONNECT
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- =========================================================
+         1. HERO POSTER HEADER ("PORTF [ILLUSTRATION] LIO")
+         ========================================================= -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-4">
+      <!-- Top Metadata Row -->
+      <div class="flex items-center justify-between text-[11px] sm:text-sm md:text-base font-bold tracking-[0.14em] uppercase text-ink mb-1 sm:mb-2">
+        <span>FULL-STACK DEVELOPER / ECE ENGINEER</span>
+        <span class="text-crimson">2026</span>
+      </div>
+
+      <!-- Massive Centerpiece Display Title -->
+      <div class="relative flex items-center justify-center select-none my-1 sm:my-2">
+        <h1 class="font-poster text-ink text-[15.5vw] sm:text-[13.5vw] lg:text-[136px] tracking-tighter flex items-center justify-center leading-none">
+          <span>PORTF</span>
+
+          <!-- Custom High-Contrast Woodcut Vector Portrait Badge replacing 'O' -->
+          <span class="relative inline-flex items-center justify-center mx-0.5 sm:mx-1.5 w-[15.5vw] h-[16.5vw] sm:w-[13vw] sm:h-[14vw] lg:w-[132px] lg:h-[142px] group">
+            <svg viewBox="0 0 160 175" class="w-full h-full overflow-visible drop-shadow-[0_0_12px_rgba(255,42,60,0.22)] transition-transform duration-300 group-hover:scale-105" aria-label="Krish Tripathi Illustrated Portrait">
+              <!-- Curly/Wavy Hair Silhouette (Uses currentColor so it flips cleanly between Dark & Light themes) -->
+              <path d="M40 62 C34 45, 44 26, 62 22 C72 15, 92 15, 102 22 C120 26, 128 45, 122 62 C128 72, 125 88, 118 96 L114 74 C112 56, 98 48, 80 48 C62 48, 48 56, 46 74 L42 96 C35 88, 34 72, 40 62 Z" fill="currentColor" />
+              <!-- Textured Curls Top -->
+              <circle cx="55" cy="28" r="9" fill="currentColor" />
+              <circle cx="72" cy="21" r="10" fill="currentColor" />
+              <circle cx="90" cy="21" r="10" fill="currentColor" />
+              <circle cx="107" cy="28" r="9" fill="currentColor" />
+              <circle cx="44" cy="42" r="8" fill="currentColor" />
+              <circle cx="117" cy="42" r="8" fill="currentColor" />
+
+              <!-- Face Contour (Graphic Woodcut Line-Art Style) -->
+              <path d="M47 68 L47 96 C47 118, 63 134, 80 137 C97 134, 113 118, 113 96 L113 68" style="fill: var(--bg-paper)" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" />
+
+              <!-- Ears -->
+              <path d="M46 82 C38 82, 37 98, 46 101" style="fill: var(--bg-paper)" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <path d="M114 82 C122 82, 123 98, 114 101" style="fill: var(--bg-paper)" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Sharp Expressive Eyebrows -->
+              <path d="M55 73 L73 77 L75 73 L56 68 Z" fill="currentColor" />
+              <path d="M105 73 L87 77 L85 73 L104 68 Z" fill="currentColor" />
+
+              <!-- Eyes -->
+              <path d="M56 83 Q65 78 73 83 Q65 88 56 83 Z" style="fill: var(--bg-paper)" stroke="currentColor" stroke-width="3" />
+              <circle cx="65" cy="83" r="3.2" fill="#FF2A3C" />
+              <path d="M87 83 Q95 78 104 83 Q95 88 87 83 Z" style="fill: var(--bg-paper)" stroke="currentColor" stroke-width="3" />
+              <circle cx="95" cy="83" r="3.2" fill="#FF2A3C" />
+
+              <!-- Nose Bridge & Tip -->
+              <path d="M80 78 L77 99 L83 101" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Clean Mustache & Goatee Accent -->
+              <path d="M68 111 Q80 106 92 111" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M72 117 Q80 120 88 117" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M76 126 L84 126 L80 132 Z" fill="currentColor" />
+
+              <!-- Collar / Tech Hoodie Hint -->
+              <path d="M56 132 L68 148 L80 140 L92 148 L104 132" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Hand-drawn curved arrow + handwritten signature below the portrait -->
+            <div class="absolute -bottom-11 sm:-bottom-12 left-1/2 -translate-x-1/3 flex items-end gap-1 whitespace-nowrap pointer-events-none">
+              <svg width="26" height="32" viewBox="0 0 30 36" fill="none" class="text-crimson -mb-1">
+                <path d="M24 31 C11 31, 7 21, 9 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M4 10 L9 4 L14 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="font-hand text-lg sm:text-2xl font-bold text-ink tracking-wide -rotate-3">
+                Krish Tripathi
+              </span>
+            </div>
+          </span>
+
+          <span>LIO</span>
+        </h1>
+      </div>
+
+      <!-- Centered Decorative Geometric Icon Row (Starburst, 4-Point Sparkle, Clover/Club) -->
+      <div class="mt-12 sm:mt-14 mb-6 sm:mb-10 flex items-center justify-center gap-3.5 text-ink">
+        <!-- 12-Point Starburst -->
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 animate-[spin_20s_linear_infinite]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0L14.2 7.5L21.2 4.2L16.8 10.6L24 12L16.8 13.4L21.2 19.8L14.2 16.5L12 24L9.8 16.5L2.8 19.8L7.2 13.4L0 12L7.2 10.6L2.8 4.2L9.8 7.5L12 0Z" />
+        </svg>
+        <!-- 4-Point Sparkle -->
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-crimson" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1C12.8 7.8 16.2 11.2 23 12C16.2 12.8 12.8 16.2 12 23C11.2 16.2 7.8 12.8 1 12C7.8 11.2 11.2 7.8 12 1Z" />
+        </svg>
+        <!-- Clover / Club Shape -->
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C9.5 2 7.5 4 7.5 6.5C7.5 7.6 7.9 8.6 8.6 9.4C7.8 8.8 6.8 8.5 5.8 8.5C3.3 8.5 1.3 10.5 1.3 13C1.3 15.5 3.3 17.5 5.8 17.5C7.4 17.5 8.8 16.7 9.6 15.4L8.5 21.5H15.5L14.4 15.4C15.2 16.7 16.6 17.5 18.2 17.5C20.7 17.5 22.7 15.5 22.7 13C22.7 10.5 20.7 8.5 18.2 8.5C17.2 8.5 16.2 8.8 15.4 9.4C16.1 8.6 16.5 7.6 16.5 6.5C16.5 4 14.5 2 12 2Z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MAIN 3-COLUMN EDITORIAL BENTO GRID
+         ========================================================= -->
+    <section id="about" class="max-w-5xl mx-auto px-4 sm:px-8 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-7 items-start">
+
+        <!-- LEFT COLUMN: Graphic Design Selection Bounding Box Card (3 Cols on Desktop) -->
+        <div class="md:col-span-3 flex flex-col items-center">
+          <div class="bbox-container relative w-full max-w-[240px] md:max-w-full border-[1.5px] border-crimson bg-card p-1.5 shadow-[0_0_25px_rgba(255,42,60,0.12)] group">
+            <!-- 8 Selection Resize Anchor Squares -->
+            <span class="bbox-handle -top-1 -left-1"></span>
+            <span class="bbox-handle -top-1 left-1/2 -translate-x-1/2"></span>
+            <span class="bbox-handle -top-1 -right-1"></span>
+            <span class="bbox-handle top-1/2 -translate-y-1/2 -left-1"></span>
+            <span class="bbox-handle top-1/2 -translate-y-1/2 -right-1"></span>
+            <span class="bbox-handle -bottom-1 -left-1"></span>
+            <span class="bbox-handle -bottom-1 left-1/2 -translate-x-1/2"></span>
+            <span class="bbox-handle -bottom-1 -right-1"></span>
+
+            <!-- Interactive Frame Content: Custom Developer & Robotics Avatar + Photo Upload -->
+            <div class="relative aspect-[3/4.3] w-full overflow-hidden bg-[#181A20] flex flex-col justify-between">
+              <!-- User Uploaded Image Slot (Hidden until uploaded) -->
+              <img id="bboxCustomImg" alt="Krish Tripathi Portrait" class="hidden w-full h-full object-cover" />
+
+              <!-- Default Stylized Vector Character Card (Dark Cyber-Editorial Backdrop) -->
+              <div id="bboxDefaultArt" class="w-full h-full flex flex-col items-center justify-between pt-3 px-2 bg-gradient-to-b from-[#1E2028] to-[#121318] transition-all duration-300">
+                <!-- Mode Tag -->
+                <div class="w-full flex items-center justify-between px-1.5 text-[10px] font-bold tracking-wider uppercase text-white/75">
+                  <span id="avatarModeLabel">DEV // 07</span>
+                  <span class="w-2 h-2 rounded-full bg-crimson animate-pulse shadow-[0_0_8px_#FF2A3C]"></span>
+                </div>
+
+                <!-- Stylized Full-Body Streetwear Developer Illustration -->
+                <svg id="avatarSvg" viewBox="0 0 200 310" class="w-full h-[86%] object-contain">
+                  <!-- Cap -->
+                  <path d="M76 34 C76 18, 124 18, 124 34 Z" fill="#09090B" stroke="#3F3F46" stroke-width="1.5" />
+                  <rect x="72" y="32" width="56" height="6" rx="3" fill="#27272A" />
+                  <!-- Curly Hair Back -->
+                  <path d="M74 36 C68 46, 72 58, 82 60 L118 60 C128 58, 132 46, 126 36 Z" fill="#09090B" />
+                  <!-- Neck -->
+                  <rect x="91" y="56" width="18" height="14" fill="#C68B6B" />
+
+                  <!-- Jersey / Tech Tee (Toggles between Crimson-Pink #F294B8 and Cyber Black #09090B) -->
+                  <path id="jerseyBody" d="M56 76 C64 68, 82 66, 100 66 C118 66, 136 68, 144 76 L154 128 L134 134 L130 105 L130 168 L70 168 L70 105 L66 134 L46 128 Z" fill="#F294B8" stroke="#09090B" stroke-width="2.5" stroke-linejoin="round" />
+
+                  <!-- Jersey Name & Number -->
+                  <text id="jerseyName" x="100" y="94" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="11.5" fill="#09090B" letter-spacing="1">TRIPATHI</text>
+                  <text id="jerseyNum" x="100" y="142" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="44" fill="#09090B">07</text>
+
+                  <!-- Baggy Streetwear Denim Jeans -->
+                  <path d="M69 168 L131 168 L139 286 L104 286 L100 212 L96 286 L61 286 Z" fill="#5B86B3" stroke="#09090B" stroke-width="2.5" stroke-linejoin="round" />
+                  <!-- Denim Seam & Pocket Details -->
+                  <path d="M73 176 Q84 190 93 178" fill="none" stroke="#09090B" stroke-width="1.8" />
+                  <path d="M127 176 Q116 190 107 178" fill="none" stroke="#09090B" stroke-width="1.8" />
+                  <line x1="80" y1="200" x2="77" y2="280" stroke="#3B628C" stroke-width="2" stroke-dasharray="4 3" />
+                  <line x1="120" y1="200" x2="123" y2="280" stroke="#3B628C" stroke-width="2" stroke-dasharray="4 3" />
+
+                  <!-- Sneakers -->
+                  <path d="M62 286 L95 286 L97 296 L58 296 Z" fill="#F4F4F0" stroke="#09090B" stroke-width="2" />
+                  <path d="M105 286 L138 286 L142 296 L103 296 Z" fill="#F4F4F0" stroke="#09090B" stroke-width="2" />
+                </svg>
+              </div>
+
+              <!-- Hover Controls Overlay (Switch Fit / Upload Photo) -->
+              <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 via-black/60 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-between gap-1.5">
+                <button
+                  type="button"
+                  onclick="toggleAvatarMode()"
+                  class="flex-1 py-1 px-2 bg-white text-black text-[10px] font-bold uppercase tracking-wider rounded hover:bg-crimson hover:text-white transition-colors cursor-pointer"
+                >
+                  Switch Fit
+                </button>
+                <label class="flex-1 py-1 px-2 bg-crimson text-white text-[10px] font-bold uppercase tracking-wider rounded text-center hover:bg-red-700 transition-colors cursor-pointer">
+                  Upload
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bboxCustomImg', 'bboxDefaultArt')" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <span class="mt-2 text-[10px] font-mono uppercase tracking-widest text-ink/60">
+            FIG 01. LAYER_SELECT [3:4]
+          </span>
+        </div>
+
+        <!-- CENTER COLUMN: HELLO & EDUCATION (5 Cols on Desktop) -->
+        <div class="md:col-span-5 space-y-5">
+          <div>
+            <h2 class="font-poster text-4xl sm:text-5xl text-ink tracking-tight uppercase mb-3">
+              HELLO
+            </h2>
+            <div class="space-y-3 text-[13.5px] sm:text-[14px] leading-[1.58] text-ink/85 font-normal">
+              <p class="font-bold text-ink">
+                Hi, I'm Krish Tripathi (Krishna Tripathi).
+              </p>
+              <p>
+                Building software and hardware has never been just a curriculum requirement for me—it's how I dissect complex problems and engineer real-world solutions.
+              </p>
+              <p>
+                I'm drawn to systems that bridge clean full-stack architecture with physical electronics—from building scalable web platforms with Node.js, React, and MongoDB to programming autonomous Line Follower Robots and solving 400+ algorithmic challenges in Java.
+              </p>
+              <p>
+                Currently pursuing my B.Tech in Electronics &amp; Communication Engineering at KIET Group of Institutions (Oct 2023 – June 2027), selected as an incoming Digital Specialist Engineer (DSE) at Infosys, and actively shipping full-stack products.
+              </p>
+            </div>
+          </div>
+
+          <!-- EDUCATION BLOCK -->
+          <div class="pt-1">
+            <h3 class="font-poster text-xl sm:text-2xl text-ink tracking-tight uppercase mb-2.5">
+              EDUCATION
+            </h3>
+            <div class="space-y-3 border-l-2 border-crimson pl-3.5">
+              <div>
+                <p class="font-bold text-sm text-ink leading-snug">
+                  B.Tech in Electronics &amp; Communication Engineering
+                </p>
+                <p class="text-xs text-ink/70 font-medium mt-0.5">
+                  KIET Group of Institutions, Ghaziabad | Oct 2023 – June 2027
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-ink leading-snug">
+                  Class XII (92%) &amp; Class X (92.4%)
+                </p>
+                <p class="text-xs text-ink/70 font-medium mt-0.5">
+                  Spring Dale College, Lucknow | 2022
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SKILLS & EXPERIENCE / ROLES (4 Cols on Desktop) -->
+        <div id="skills-roles" class="md:col-span-4 space-y-6">
+          <!-- SKILLS APP-ICON GRID (Adobe Creative Suite inspired dev tiles with neon dark glow) -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-poster text-xl sm:text-2xl text-ink tracking-tight uppercase">
+                SKILLS
+              </h3>
+              <span id="skillTooltip" class="text-[11px] font-bold uppercase tracking-wider text-crimson">
+                Hover / Tap Tile
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 max-w-[260px]">
+              <!-- Node.js / Express -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('Node.js & Express Backend')"
+                onclick="setSkillLabel('Node.js & Express Backend')"
+                class="skill-tile aspect-square rounded-xl bg-[#0B1E33] border-2 border-[#38BDF8] flex flex-col items-center justify-center text-[#38BDF8] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Nd</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">Node.js</span>
+              </button>
+
+              <!-- React & Tailwind -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('React.js & Tailwind UI')"
+                onclick="setSkillLabel('React.js & Tailwind UI')"
+                class="skill-tile aspect-square rounded-xl bg-[#112432] border-2 border-[#61DAFB] flex flex-col items-center justify-center text-[#61DAFB] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Re</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">React</span>
+              </button>
+
+              <!-- Java & DSA -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('Java & 750+ LeetCode (1500-1550)')"
+                onclick="setSkillLabel('Java & 750+ LeetCode (1500-1550)')"
+                class="skill-tile aspect-square rounded-xl bg-[#2B120A] border-2 border-[#F97316] flex flex-col items-center justify-center text-[#F97316] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Jv</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">Java DSA</span>
+              </button>
+
+              <!-- MongoDB & Appwrite -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('MongoDB & Appwrite Cloud')"
+                onclick="setSkillLabel('MongoDB & Appwrite Cloud')"
+                class="skill-tile aspect-square rounded-xl bg-[#0D2618] border-2 border-[#22C55E] flex flex-col items-center justify-center text-[#22C55E] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Db</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">MongoDB</span>
+              </button>
+
+              <!-- AWS Cloud -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('AWS Cloud Practitioner')"
+                onclick="setSkillLabel('AWS Cloud Practitioner')"
+                class="skill-tile aspect-square rounded-xl bg-[#1F1533] border-2 border-[#C084FC] flex flex-col items-center justify-center text-[#C084FC] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Aw</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">AWS</span>
+              </button>
+
+              <!-- Cybersecurity & Embedded -->
+              <button
+                type="button"
+                onmouseenter="setSkillLabel('Palo Alto Security & Robotics')"
+                onclick="setSkillLabel('Palo Alto Security & Robotics')"
+                class="skill-tile aspect-square rounded-xl bg-[#2D0D14] border-2 border-[#FF2A3C] flex flex-col items-center justify-center text-[#FF5A67] shadow-md cursor-pointer"
+              >
+                <span class="font-poster text-xl sm:text-2xl leading-none">Sc</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">Cyber/ECE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- EXPERIENCE & ROLES -->
+          <div>
+            <h3 class="font-poster text-xl sm:text-2xl text-ink tracking-tight uppercase mb-3">
+              EXPERIENCE &amp; ROLES
+            </h3>
+            <div class="space-y-3.5 text-xs sm:text-[13px]">
+              <div class="border-l-2 border-crimson pl-3">
+                <span class="inline-block px-1.5 py-0.5 bg-crimson text-white font-bold text-[10px] uppercase tracking-wider rounded-sm mb-1">
+                  Placed 2026
+                </span>
+                <p class="font-bold text-ink">Incoming Digital Specialist Engineer (DSE)</p>
+                <p class="text-ink/70 font-medium">Infosys</p>
+              </div>
+
+              <div class="border-l-2 border-ink/60 pl-3">
+                <p class="font-bold text-ink">Sept 2023 – Present • Core Crew Member</p>
+                <p class="font-semibold text-ink/90">Dinobots Club, KIET Group of Institutions</p>
+                <p class="text-ink/70 leading-relaxed mt-0.5">
+                  Innotech 2024 Runner-Up, Technoxian 2024 Line Follower Robot &amp; Research Paper Co-Author (with Tanu Pachauri, Rishabh Yadav, Prateek Singh; mentored by Sachin Kumar Tyagi).
+                </p>
+              </div>
+
+              <div class="border-l-2 border-ink/30 pl-3">
+                <p class="font-bold text-ink">Open-Source Contributor</p>
+                <p class="text-ink/70 font-medium">DevTown — Full-Stack &amp; Web Projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TORN-PAPER CONTRAST MARQUEE & RED-OUTLINED CUTOUT BANNER
+         ========================================================= -->
+    <section class="relative w-full my-8 sm:my-14 select-none">
+      <!-- Top Jagged Torn-Paper Edge (Crimson tear strip so it pops on dark grid) -->
+      <div class="torn-top"></div>
+
+      <!-- Contrast Band -->
+      <div class="relative marquee-band-bg text-white py-12 sm:py-16 overflow-visible flex items-center justify-center min-h-[200px] sm:min-h-[250px]">
+        <!-- Subtle Blueprint Dot Matrix -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#FF2A3C_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+        <!-- Infinite Horizontal Marquee Behind Cutout -->
+        <div class="marquee-wrapper w-full overflow-hidden py-4">
+          <div class="animate-marquee flex items-center gap-8 sm:gap-12 font-poster text-4xl sm:text-6xl md:text-7xl tracking-tight uppercase text-white">
+            <span>FULL-STACK DEVELOPER</span>
+            <span class="text-crimson text-3xl sm:text-5xl">✦</span>
+            <span>JAVA &amp; DSA (400+ LEETCODE)</span>
+            <span class="text-white text-3xl sm:text-5xl">♣</span>
+            <span>ROBOTICS &amp; ECE</span>
+            <span class="text-crimson text-3xl sm:text-5xl">✦</span>
+            <span>INFOSYS DSE</span>
+            <span class="text-white text-3xl sm:text-5xl">✸</span>
+
+            <!-- Duplicated seamlessly for infinite loop -->
+            <span>FULL-STACK DEVELOPER</span>
+            <span class="text-crimson text-3xl sm:text-5xl">✦</span>
+            <span>JAVA &amp; DSA (400+ LEETCODE)</span>
+            <span class="text-white text-3xl sm:text-5xl">♣</span>
+            <span>ROBOTICS &amp; ECE</span>
+            <span class="text-crimson text-3xl sm:text-5xl">✦</span>
+            <span>INFOSYS DSE</span>
+            <span class="text-white text-3xl sm:text-5xl">✸</span>
+          </div>
+        </div>
+
+        <!-- Overlapping Center Cutout Portrait with Bold Neon Crimson Sticker Outline -->
+        <div class="absolute z-20 -top-10 sm:-top-14 bottom-[-18px] sm:bottom-[-22px] flex flex-col items-center justify-end pointer-events-auto group">
+          <div class="relative h-full flex items-end justify-center sticker-cutout-filter">
+            <!-- Custom Uploaded Cutout Photo (Hidden until user uploads) -->
+            <img
+              id="cutoutCustomImg"
+              alt="Krish Tripathi Cutout"
+              class="hidden h-full max-h-[270px] sm:max-h-[325px] w-auto object-contain rounded-t-3xl"
+            />
+
+            <!-- Default High-Contrast Editorial Portrait Silhouette SVG -->
+            <svg
+              id="cutoutDefaultSvg"
+              viewBox="0 0 260 290"
+              class="h-[235px] sm:h-[295px] w-auto overflow-visible"
+              aria-label="Krish Tripathi Editorial Cutout"
+            >
+              <!-- Jacket / Shoulders Silhouette -->
+              <path d="M22 290 C28 242, 62 224, 96 216 L164 216 C198 224, 232 242, 238 290 Z" fill="#18181B" />
+              <!-- Formal Dark Shirt & Collar -->
+              <path d="M98 214 L130 262 L162 214 L152 204 L108 204 Z" fill="#09090B" />
+              <path d="M104 214 L130 245 L156 214" fill="none" stroke="#3F3F46" stroke-width="2.5" />
+
+              <!-- Neck -->
+              <rect x="112" y="176" width="36" height="38" rx="8" fill="#B97A56" />
+              <path d="M112 186 Q130 198 148 186 L148 176 L112 176 Z" fill="#8C5638" />
+
+              <!-- Curly Hair Crown -->
+              <path d="M76 112 C68 82, 82 48, 112 42 C124 34, 146 35, 158 44 C184 52, 194 84, 184 114 C188 128, 182 145, 174 152 L170 112 C166 86, 150 76, 130 76 C110 76, 94 86, 90 112 L86 152 C78 145, 72 128, 76 112 Z" fill="#0D0D10" />
+              <!-- Curl Clusters -->
+              <circle cx="94" cy="58" r="14" fill="#0D0D10" />
+              <circle cx="116" cy="46" r="16" fill="#0D0D10" />
+              <circle cx="142" cy="46" r="16" fill="#0D0D10" />
+              <circle cx="166" cy="58" r="14" fill="#0D0D10" />
+              <circle cx="80" cy="82" r="13" fill="#0D0D10" />
+              <circle cx="180" cy="82" r="13" fill="#0D0D10" />
+
+              <!-- Head / Face -->
+              <path d="M88 104 L88 144 C88 174, 108 192, 130 195 C152 192, 172 174, 172 144 L172 104 C172 80, 154 70, 130 70 C106 70, 88 80, 88 104 Z" fill="#C98A63" />
+              <!-- Subtle Jawline Shadow -->
+              <path d="M90 146 C94 174, 112 190, 130 193 C148 190, 166 174, 170 146 C164 168, 148 182, 130 184 C112 182, 96 168, 90 146 Z" fill="#A66B46" />
+
+              <!-- Ears -->
+              <path d="M88 124 C78 124, 78 148, 89 150" fill="#BA7B54" />
+              <path d="M172 124 C182 124, 182 148, 171 150" fill="#BA7B54" />
+
+              <!-- Bold Eyebrows -->
+              <path d="M99 112 Q111 107 122 113" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+              <path d="M161 112 Q149 107 138 113" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Intense Focused Eyes -->
+              <ellipse cx="111" cy="122" rx="7.5" ry="4.5" fill="#FFFFFF" />
+              <circle cx="111" cy="122" r="3.5" fill="#141414" />
+              <ellipse cx="149" cy="122" rx="7.5" ry="4.5" fill="#FFFFFF" />
+              <circle cx="149" cy="122" r="3.5" fill="#141414" />
+
+              <!-- Nose -->
+              <path d="M130 116 L126 142 L134 144" fill="none" stroke="#8C5638" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Mustache & Subtle Beard -->
+              <path d="M113 157 Q130 150 147 157" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M119 166 Q130 169 141 166" fill="none" stroke="#7A492E" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M124 176 L136 176 L130 183 Z" fill="#18181B" />
+            </svg>
+          </div>
+
+          <!-- Interactive "Upload Your Cutout Photo" Pill Button -->
+          <label
+            title="Replace cutout silhouette with your own portrait photo"
+            class="absolute bottom-3 px-3 py-1.5 bg-crimson text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-full shadow-[0_0_16px_rgba(255,42,60,0.6)] border border-white/40 hover:bg-red-700 hover:scale-105 transition-all cursor-pointer flex items-center gap-1.5 opacity-95 group-hover:opacity-100"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Upload Your Cutout Photo</span>
+            <input
+              type="file"
+              accept="image/*"
+              class="hidden"
+              onchange="handleImageUpload(event, 'cutoutCustomImg', 'cutoutDefaultSvg')"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- Bottom Jagged Torn-Paper Edge -->
+      <div class="torn-bottom"></div>
+    </section>
+
+    <!-- =========================================================
+         4. FEATURED PROJECTS (DARK EDITORIAL COLLAGE CARDS)
+         ========================================================= -->
+    <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-1">
+            SELECTED WORKS // 01—04
+          </span>
+          <h2 class="font-poster text-4xl sm:text-5xl text-ink tracking-tight uppercase">
+            PROJECTS
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-ink/70 max-w-xs">
+          Click any project frame to inspect architecture, hardware specs, and implementation highlights.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        <!-- Project 1: Mega Blog Platform -->
+        <article
+          onclick="openProjectModal(0)"
+          class="bbox-container group relative bg-card backdrop-blur-sm border-2 border-[#272930] hover:border-crimson p-5 sm:p-6 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-lg"
+        >
+          <span class="bbox-handle -top-1 -left-1"></span>
+          <span class="bbox-handle -top-1 -right-1"></span>
+          <span class="bbox-handle -bottom-1 -left-1"></span>
+          <span class="bbox-handle -bottom-1 -right-1"></span>
+
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-ink/60 mb-3">
+            <span>PRJ // 01 — FULL-STACK WEB</span>
+            <span class="px-2 py-0.5 bg-crimson/20 text-crimson border border-crimson/40 rounded text-[10px] group-hover:bg-crimson group-hover:text-white transition-colors">
+              INSPECT ↗
+            </span>
+          </div>
+
+          <h3 class="font-poster text-2xl sm:text-3xl text-ink uppercase mb-2 group-hover:text-crimson transition-colors">
+            Mega Blog App
+          </h3>
+          <p class="text-sm text-ink/80 leading-relaxed mb-4">
+            Full-stack publishing platform built with React &amp; Appwrite featuring rich-text TinyMCE editing, secure user authentication, image storage buckets, and real-time CRUD post management.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">React.js</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Appwrite BaaS</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Redux Toolkit</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Tailwind CSS</span>
+          </div>
+        </article>
+
+        <!-- Project 2: URL Shortener Service -->
+        <article
+          onclick="openProjectModal(1)"
+          class="bbox-container group relative bg-card backdrop-blur-sm border-2 border-[#272930] hover:border-crimson p-5 sm:p-6 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-lg"
+        >
+          <span class="bbox-handle -top-1 -left-1"></span>
+          <span class="bbox-handle -top-1 -right-1"></span>
+          <span class="bbox-handle -bottom-1 -left-1"></span>
+          <span class="bbox-handle -bottom-1 -right-1"></span>
+
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-ink/60 mb-3">
+            <span>PRJ // 02 — BACKEND &amp; API</span>
+            <span class="px-2 py-0.5 bg-crimson/20 text-crimson border border-crimson/40 rounded text-[10px] group-hover:bg-crimson group-hover:text-white transition-colors">
+              INSPECT ↗
+            </span>
+          </div>
+
+          <h3 class="font-poster text-2xl sm:text-3xl text-ink uppercase mb-2 group-hover:text-crimson transition-colors">
+            URL Shortener Service
+          </h3>
+          <p class="text-sm text-ink/80 leading-relaxed mb-4">
+            High-speed URL shortening &amp; click-telemetry backend engineered with Node.js, Express.js, and MongoDB—featuring custom short ID generation, JWT auth, and real-time visit analytics.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Node.js</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Express.js</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">MongoDB</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">REST API</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Autonomous Line Follower Robot -->
+        <article
+          onclick="openProjectModal(2)"
+          class="bbox-container group relative bg-card backdrop-blur-sm border-2 border-[#272930] hover:border-crimson p-5 sm:p-6 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-lg"
+        >
+          <span class="bbox-handle -top-1 -left-1"></span>
+          <span class="bbox-handle -top-1 -right-1"></span>
+          <span class="bbox-handle -bottom-1 -left-1"></span>
+          <span class="bbox-handle -bottom-1 -right-1"></span>
+
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-crimson mb-3">
+            <span>PRJ // 03 — ROBOTICS &amp; RESEARCH</span>
+            <span class="px-2 py-0.5 bg-crimson text-white rounded text-[10px] shadow-[0_0_10px_rgba(255,42,60,0.4)]">
+              RUNNER-UP 🏆
+            </span>
+          </div>
+
+          <h3 class="font-poster text-2xl sm:text-3xl text-ink uppercase mb-2 group-hover:text-crimson transition-colors">
+            Autonomous Line Follower
+          </h3>
+          <p class="text-sm text-ink/80 leading-relaxed mb-4">
+            PID-tuned IR sensor array robot built for Technoxian 2024 &amp; Innotech 2024 (Runner-Up at KIET), backed by a co-authored technical research paper on high-speed path tracking.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Embedded C</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">PID Control</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">IR Sensors</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Research Paper</span>
+          </div>
+        </article>
+
+        <!-- Project 4: E-Commerce & Media UI Clones -->
+        <article
+          onclick="openProjectModal(3)"
+          class="bbox-container group relative bg-card backdrop-blur-sm border-2 border-[#272930] hover:border-crimson p-5 sm:p-6 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-lg"
+        >
+          <span class="bbox-handle -top-1 -left-1"></span>
+          <span class="bbox-handle -top-1 -right-1"></span>
+          <span class="bbox-handle -bottom-1 -left-1"></span>
+          <span class="bbox-handle -bottom-1 -right-1"></span>
+
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-ink/60 mb-3">
+            <span>PRJ // 04 — UI CLONES SUITE</span>
+            <span class="px-2 py-0.5 bg-crimson/20 text-crimson border border-crimson/40 rounded text-[10px] group-hover:bg-crimson group-hover:text-white transition-colors">
+              INSPECT ↗
+            </span>
+          </div>
+
+          <h3 class="font-poster text-2xl sm:text-3xl text-ink uppercase mb-2 group-hover:text-crimson transition-colors">
+            Spotify, Myntra &amp; Amazon UI
+          </h3>
+          <p class="text-sm text-ink/80 leading-relaxed mb-4">
+            Pixel-accurate, responsive frontend replicas of Spotify, Amazon, and Myntra featuring interactive audio controls, dynamic product grids, cart state logic, and modern CSS layouts.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">JavaScript ES6+</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">HTML5 / CSS3</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">Responsive UI</span>
+            <span class="px-2.5 py-1 bg-paper border border-ink/15 rounded text-[11px] font-bold">DOM State</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CREDENTIALS & COMPETITIVE STATS (DARK BRUTALIST BLOCKS)
+         ========================================================= -->
+    <section id="credentials" class="max-w-5xl mx-auto px-4 sm:px-8 pb-16">
+      <div class="flex items-center gap-3 mb-6">
+        <h2 class="font-poster text-3xl sm:text-4xl text-ink tracking-tight uppercase">
+          CREDENTIALS
+        </h2>
+        <span class="text-crimson text-xl">✦</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Stat 1: LeetCode -->
+        <div class="bg-[#16181E] text-white p-5 rounded-xl border-2 border-crimson/70 flex flex-col justify-between shadow-[0_0_20px_rgba(255,42,60,0.12)]">
+          <div class="flex items-center justify-between text-xs uppercase tracking-widest text-crimson font-bold mb-3">
+            <span>ALGORITHMS</span>
+            <span>JAVA</span>
+          </div>
+          <div>
+            <p class="font-poster text-3xl sm:text-4xl text-white">400+</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/85 mt-1">
+              LeetCode Problems Solved
+            </p>
+            <p class="text-[11px] text-white/60 mt-1">
+              Contest Rating: 1500 – 1550
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat 2: AWS -->
+        <div class="bg-card text-ink p-5 rounded-xl border-2 border-[#272930] flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs uppercase tracking-widest text-crimson font-bold mb-3">
+            <span>CLOUD</span>
+            <span>CERTIFIED</span>
+          </div>
+          <div>
+            <p class="font-poster text-xl uppercase leading-tight">AWS Cloud Practitioner</p>
+            <p class="text-xs text-ink/70 font-medium mt-2">
+              Completed cloud architecture, IAM, EC2 &amp; S3 coursework.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat 3: Palo Alto -->
+        <div class="bg-card text-ink p-5 rounded-xl border-2 border-[#272930] flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs uppercase tracking-widest text-crimson font-bold mb-3">
+            <span>SECURITY</span>
+            <span>VERIFIED</span>
+          </div>
+          <div>
+            <p class="font-poster text-xl uppercase leading-tight">Palo Alto Networks</p>
+            <p class="text-xs text-ink/70 font-medium mt-2">
+              Cybersecurity Credential — Network &amp; Cloud Security Fundamentals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat 4: Innotech 2024 -->
+        <div class="bg-crimson text-white p-5 rounded-xl border-2 border-crimson flex flex-col justify-between shadow-[0_0_25px_rgba(255,42,60,0.28)]">
+          <div class="flex items-center justify-between text-xs uppercase tracking-widest text-white/90 font-bold mb-3">
+            <span>ROBOTICS</span>
+            <span>PODIUM</span>
+          </div>
+          <div>
+            <p class="font-poster text-2xl uppercase leading-tight">Innotech 2024 Runner-Up</p>
+            <p class="text-xs text-white/90 font-medium mt-2">
+              Dinobots Club, KIET • Technoxian 2024 &amp; Research Co-Author.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. TORN-PAPER CONTRAST FOOTER & INTERACTIVE CONTACT
+         ========================================================= -->
+    <footer id="contact" class="w-full mt-4 relative z-10">
+      <div class="torn-top"></div>
+      <div class="footer-rgb-band text-white py-12 sm:py-16 px-4 sm:px-8">
+        <!-- Dynamic RGB Liquid Silk Glow inside Footer -->
+        <div class="footer-rgb-glow" aria-hidden="true">
+          <svg class="absolute -right-12 -bottom-16 w-[440px] h-auto opacity-75" viewBox="0 0 600 500" fill="none">
+            <defs>
+              <radialGradient id="footerSilkGrad" cx="45%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#F0ABFC" />
+                <stop offset="42%" stop-color="#7C3AED" />
+                <stop offset="78%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#05030A" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path d="M470 60 C560 105, 585 250, 505 355 C425 460, 245 470, 165 385 C85 300, 160 175, 265 125 C350 85, 400 25, 470 60 Z" fill="url(#footerSilkGrad)" />
+            <path d="M445 105 C515 145, 520 245, 455 325 C390 405, 265 395, 220 330" stroke="#F472B6" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson mb-2">
+              <span>AVAILABLE FOR COLLABORATION</span>
+              <span>✦</span>
+            </div>
+            <h2 class="font-poster text-4xl sm:text-6xl text-white uppercase tracking-tight leading-none">
+              LET'S BUILD<br />SOMETHING REAL.
+            </h2>
+            <p class="text-sm text-white/70 mt-3 max-w-md">
+              Krish Tripathi (Krishna Tripathi) — Full-Stack Developer, ECE Undergraduate at KIET (2023–2027), and Incoming Digital Specialist Engineer (DSE) at Infosys.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
+            <button
+              type="button"
+              onclick="copyEmailToast()"
+              class="px-6 py-3.5 bg-crimson hover:bg-red-600 text-white font-poster text-sm uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(255,42,60,0.4)]"
+            >
+              <span>COPY EMAIL ADDRESS</span>
+              <span>📋</span>
+            </button>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold uppercase tracking-wider">
+              <a
+                href="https://github.com/krishhero1001"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 bg-white/10 hover:bg-crimson hover:text-white rounded-lg transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/krish-tripathi-218366298/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 bg-white/10 hover:bg-crimson hover:text-white rounded-lg transition-colors"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://leetcode.com/u/krishhero1001/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 bg-white/10 hover:bg-crimson hover:text-white rounded-lg transition-colors"
+              >
+                LeetCode
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-[11px] uppercase tracking-widest text-white/50 gap-2">
+          <span>© 2026 KRISH TRIPATHI (KRISHNA TRIPATHI)</span>
+          <span>ENGINEERED WITH PRECISION ✸ GHAZIABAD / LUCKNOW, IN</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       PROJECT DETAILS MODAL (NO ALERT() USED)
+       ========================================================= -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    onclick="closeProjectModal(event)"
+  >
+    <div
+      class="relative w-full max-w-lg bg-paper border-2 border-crimson p-6 sm:p-8 shadow-2xl"
+      onclick="event.stopPropagation()"
+    >
+      <span class="bbox-handle -top-1 -left-1"></span>
+      <span class="bbox-handle -top-1 -right-1"></span>
+      <span class="bbox-handle -bottom-1 -left-1"></span>
+      <span class="bbox-handle -bottom-1 -right-1"></span>
+
+      <div class="flex items-center justify-between mb-3">
+        <span id="modalTag" class="text-xs font-bold uppercase tracking-widest text-crimson"></span>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="w-8 h-8 bg-crimson text-white font-bold rounded hover:bg-red-700 transition-colors cursor-pointer"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 id="modalTitle" class="font-poster text-2xl sm:text-3xl text-ink uppercase mb-3"></h3>
+      <p id="modalDesc" class="text-sm text-ink/85 leading-relaxed mb-4"></p>
+
+      <div class="bg-card border border-ink/15 rounded-lg p-4 mb-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-ink mb-2">Key Engineering Highlights:</p>
+        <ul id="modalHighlights" class="space-y-1.5 text-xs sm:text-sm text-ink/80 list-disc pl-4"></ul>
+      </div>
+
+      <div id="modalStack" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM TOAST NOTIFICATION MESSAGE BOX
+       ========================================================= -->
+  <div
+    id="toastBox"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#141519] text-white border-2 border-crimson px-4 py-3 rounded-lg shadow-xl flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- Hidden Input for Fallback Clipboard Copy -->
+  <input type="text" id="hiddenEmailInput" value="krish.tripathi.dev@gmail.com" class="sr-only" aria-hidden="true" />
+
+  <script>
+    // Project Data Store for Interactive Inspection Modal
+    const projectsData = [
+      {
+        tag: 'PRJ // 01 — FULL-STACK WEB APPLICATION',
+        title: 'Mega Blog App',
+        desc: 'A production-grade full-stack content publishing platform built with React and Appwrite, enabling creators to draft, format, and publish rich articles seamlessly.',
+        highlights: [
+          'Integrated TinyMCE rich-text editor with live formatting and HTML sanitization.',
+          'Implemented complete Appwrite authentication flow (Signup, Login, Session persistence).',
+          'Configured Appwrite Storage buckets for featured cover image uploads and previews.',
+          'Managed global application state cleanly using Redux Toolkit and React Hook Form.'
+        ],
+        stack: ['React.js', 'Appwrite', 'Redux Toolkit', 'TinyMCE', 'Tailwind CSS']
+      },
+      {
+        tag: 'PRJ // 02 — BACKEND & ANALYTICS SERVICE',
+        title: 'URL Shortener Service',
+        desc: 'A fast, scalable link-shortening microservice built on Node.js, Express.js, and MongoDB with real-time click analytics and user-scoped link management.',
+        highlights: [
+          'Engineered collision-resistant short slug generation with sub-millisecond MongoDB indexed lookups.',
+          'Built timestamped visit history tracking for every shortened URL.',
+          'Secured dashboard routes using stateless JWT authentication and middleware guards.',
+          'Designed clean server-side rendered views alongside RESTful JSON endpoints.'
+        ],
+        stack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT Auth']
+      },
+      {
+        tag: 'PRJ // 03 — ROBOTICS & EMBEDDED SYSTEMS',
+        title: 'Autonomous Line Follower Robot',
+        desc: 'High-speed sensor-driven autonomous robot engineered with Dinobots Club at KIET for Technoxian 2024 and Innotech 2024, securing Runner-Up honors.',
+        highlights: [
+          'Calibrated multi-channel IR reflectance sensor array for sharp 90-degree and acute turns.',
+          'Implemented proportional-derivative (PID) motor speed control to eliminate oscillation at high speeds.',
+          'Co-authored a technical research paper with Tanu Pachauri, Rishabh Yadav, and Prateek Singh under mentor Sachin Kumar Tyagi.',
+          'Awarded Runner-Up at Innotech 2024 and represented KIET at Technoxian 2024.'
+        ],
+        stack: ['Embedded C', 'Microcontrollers', 'PID Control', 'IR Sensors', 'Research Paper']
+      },
+      {
+        tag: 'PRJ // 04 — FRONTEND UI CLONES SUITE',
+        title: 'Spotify, Myntra & Amazon UI',
+        desc: 'A suite of pixel-accurate, responsive frontend clones replicating Spotify, Myntra, and Amazon user interfaces with interactive client-side state.',
+        highlights: [
+          'Spotify Clone: Custom audio player bar, playlist switching, seek-bar scrubbing, and volume controls.',
+          'Myntra & Amazon Clones: Dynamic product filtering, responsive mega-menus, and interactive shopping bag state.',
+          'Built from scratch using semantic HTML5, modular CSS3, and vanilla ES6+ JavaScript.'
+        ],
+        stack: ['JavaScript ES6+', 'HTML5', 'CSS3 Grid/Flexbox', 'Responsive UI']
+      }
+    ];
+
+    // Toggle Between Default Dark Theme and Light Paper Theme
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isLight = htmlEl.classList.toggle('light-theme');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+
+      if (isLight) {
+        icon.textContent = '🌙';
+        label.textContent = 'DARK';
+        showToast('Switched to Light Paper Grid');
+      } else {
+        icon.textContent = '☀️';
+        label.textContent = 'LIGHT';
+        showToast('Switched to Obsidian Dark Grid');
+      }
+    }
+
+    // Interactive Skill Tile Label Updater
+    function setSkillLabel(label) {
+      const el = document.getElementById('skillTooltip');
+      if (el) el.textContent = label;
+    }
+
+    // Toggle Left Bounding Box Vector Avatar Fit (Streetwear Jersey vs. Robotics/Dev Mode)
+    let isDarkFit = false;
+    function toggleAvatarMode() {
+      isDarkFit = !isDarkFit;
+      const jerseyBody = document.getElementById('jerseyBody');
+      const jerseyName = document.getElementById('jerseyName');
+      const jerseyNum = document.getElementById('jerseyNum');
+      const modeLabel = document.getElementById('avatarModeLabel');
+
+      if (isDarkFit) {
+        jerseyBody.setAttribute('fill', '#09090B');
+        jerseyName.setAttribute('fill', '#FF2A3C');
+        jerseyNum.setAttribute('fill', '#FFFFFF');
+        modeLabel.textContent = 'BOT // 26';
+      } else {
+        jerseyBody.setAttribute('fill', '#F294B8');
+        jerseyName.setAttribute('fill', '#09090B');
+        jerseyNum.setAttribute('fill', '#09090B');
+        modeLabel.textContent = 'DEV // 07';
+      }
+      showToast(isDarkFit ? 'Switched to Robotics Kit' : 'Switched to Streetwear Jersey');
+    }
+
+    // Local Photo Uploader for Both Left Frame & Center Red Cutout
+    function handleImageUpload(event, imgElementId, fallbackElementId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgEl = document.getElementById(imgElementId);
+        const fallbackEl = document.getElementById(fallbackElementId);
+        if (imgEl && fallbackEl) {
+          imgEl.src = e.target.result;
+          imgEl.classList.remove('hidden');
+          fallbackEl.classList.add('hidden');
+          showToast('Portrait updated successfully!');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Project Modal Controls
+    function openProjectModal(index) {
+      const project = projectsData[index];
+      if (!project) return;
+
+      document.getElementById('modalTag').textContent = project.tag;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDesc').textContent = project.desc;
+
+      const list = document.getElementById('modalHighlights');
+      list.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join('');
+
+      const stack = document.getElementById('modalStack');
+      stack.innerHTML = project.stack
+        .map(tech => `<span class="px-2.5 py-1 bg-crimson text-white rounded text-[11px] font-bold">${tech}</span>`)
+        .join('');
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Copy Email using execCommand (iFrame-safe) + Custom Toast
+    function copyEmailToast() {
+      const input = document.getElementById('hiddenEmailInput');
+      input.classList.remove('sr-only');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Email copied: krishhero1001@gmail.com');
+      } catch (err) {
+        showToast('Connect with Krish Tripathi!');
+      }
+      input.classList.add('sr-only');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Close Modal on Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // =========================================================
+    // INTERACTIVE SCROLL-SPY & CLICK HIGHLIGHTING FOR TOP NAV
+    // =========================================================
+    const navSectionIds = ['about', 'skills-roles', 'projects', 'credentials', 'contact'];
+    const navLinks = document.querySelectorAll('#mainNav .nav-link');
+    let manualNavLock = null;
+    let manualNavLockTimer = null;
+
+    function setActiveNavLink(activeId) {
+      navLinks.forEach((link) => {
+        const target = link.getAttribute('data-nav-target');
+        if (target === activeId) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateActiveNavOnScroll() {
+      if (manualNavLock) return;
+
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      // 1. If scrolled near the very bottom of the page, highlight "Contact"
+      if (scrollPosition + windowHeight >= docHeight - 60) {
+        setActiveNavLink('contact');
+        return;
+      }
+
+      // 2. If near the very top before #about, clear active highlight or keep clean state
+      const aboutEl = document.getElementById('about');
+      if (aboutEl && scrollPosition + 160 < aboutEl.offsetTop) {
+        setActiveNavLink(null);
+        return;
+      }
+
+      // 3. Evaluate sections using viewport trigger line (32% down the screen)
+      const triggerPoint = windowHeight * 0.32;
+      let currentActiveId = 'about';
+
+      for (let i = 0; i < navSectionIds.length; i++) {
+        const id = navSectionIds[i];
+        const el = document.getElementById(id);
+        if (!el) continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerPoint) {
+          currentActiveId = id;
+        }
+      }
+
+      setActiveNavLink(currentActiveId);
+    }
+
+    // Immediate red highlight when clicking any navigation item
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-nav-target');
+        if (!targetId) return;
+
+        setActiveNavLink(targetId);
+        manualNavLock = targetId;
+
+        clearTimeout(manualNavLockTimer);
+        manualNavLockTimer = setTimeout(() => {
+          manualNavLock = null;
+          updateActiveNavOnScroll();
+        }, 750);
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+    window.addEventListener('resize', updateActiveNavOnScroll, { passive: true });
+    window.addEventListener('DOMContentLoaded', updateActiveNavOnScroll);
+  </script>
+</body>
+</html>
